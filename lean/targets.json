@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124639-43AF-hardin-a233157-four-row-array-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with entries in $\\{0,1,2\\}$ such that horizontally or antidiagonally adjacent entries never sum to $2$. In zero-based coordinates this means $x_{i,j}+x_{i,j+1}\\ne 2$ and $x_{i,j+1}+x_{i+1,j}\\ne 2$ whenever the respective indices lie in the array. Prove the empirical recurrence in OEIS A233157 for every integer $n>7$:\n$$a(n)=9a(n-1)-15a(n-2)+6a(n-3).$$",
+          "title": "Hardin’s empirical recurrence for the four-row arrays of OEIS A233157",
+          "value": "The recurrence gives an exact uniform relation between the counts for four consecutive widths in the fixed-height three-state array problem."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $4\\times n$ 数组的个数：元素取自 $\\{0,1,2\\}$，水平相邻或反对角线方向相邻的两个元素之和均不等于 $2$。采用从零开始的下标，即在相应下标均属于数组时，要求 $x_{i,j}+x_{i,j+1}\\ne 2$ 及 $x_{i,j+1}+x_{i+1,j}\\ne 2$。证明 OEIS A233157 中的经验递推式对每个整数 $n>7$ 都成立：\n$$a(n)=9a(n-1)-15a(n-2)+6a(n-3).$$",
+          "title": "Hardin 的 OEIS A233157 四行数组计数经验递推式",
+          "value": "该递推式给出固定高度三状态数组问题中连续四个宽度的计数之间精确且统一的关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "NAME, OFFSET (1,1), and FORMULA, first line: “Empirical: a(n) = 9*a(n-1) - 15*a(n-2) + 6*a(n-3) for n>7.”",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the OEIS entry dated 5 December 2013, which labels the recurrence empirical. The precise date when that formula was added is unverified. At the cited fixed revision, the TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233157Row.result proves the all-width identity for the literal count and the exact stated starting index.",
+        "revision": "8538d4834fc4915aaecaa8adc2f21704d647a096",
+        "sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510"
+      },
+      "state": "preparing",
+      "target_digest": "c3244529fc136c5fd1b52aba8257faeae241adc463ed9fe258c630c44e2f184a"
+    }
+  }
 }
