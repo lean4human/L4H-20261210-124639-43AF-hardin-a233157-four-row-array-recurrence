@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "array-domain",
+      "lean_fragment": "(Finset.univ.filter (fun f : Fin n × Fin k → Fin 3 => hardin233157Legal f)).card\n\ndef hardin233157Count (n : ℕ) : ℕ := hardin233157Table n 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x_{i,j}+x_{i,j+1}\\ne 2$",
+      "id": "horizontal-pairs",
+      "lean_fragment": "∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x_{i,j+1}+x_{i+1,j}\\ne 2$ whenever the respective indices lie in the array.",
+      "id": "antidiagonal-pairs",
+      "lean_fragment": "∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each labelled array is counted once. Only the two specified types of adjacent pairs are constrained.",
+      "id": "labelled-count",
+      "lean_fragment": "(Finset.univ.filter (fun f : Fin n × Fin k → Fin 3 => hardin233157Legal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the empirical recurrence in OEIS A233157 for every integer $n>7$",
+      "id": "recurrence-range",
+      "lean_fragment": "∀ t : ℕ, (hardin233157Count (t + 8) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=9a(n-1)-15a(n-2)+6a(n-3).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "(hardin233157Count (t + 8) : ℤ) =\n    9 * (hardin233157Count (t + 7) : ℤ) -\n    15 * (hardin233157Count (t + 6) : ℤ) +\n    6 * (hardin233157Count (t + 5) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8538d4834fc4915aaecaa8adc2f21704d647a096",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete recurrence for the literal labelled-array count, with its signed integer coefficients and stated starting index.",
+      "credit": "R. H. Hardin is the named author of OEIS A233157, whose first formula is empirical. TrureTuring proves that recurrence at the cited fixed revision.",
+      "motivation": "The sequence counts four-row arrays with three possible cell values and a local sum restriction. From width eight the recurrence determines each count from the three preceding widths.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with entries in $\\{0,1,2\\}$ such that horizontally or antidiagonally adjacent entries never sum to $2$. In zero-based coordinates this means $x_{i,j}+x_{i,j+1}\\ne 2$ and $x_{i,j+1}+x_{i+1,j}\\ne 2$ whenever the respective indices lie in the array. Prove the empirical recurrence in OEIS A233157 for every integer $n>7$:\n$$a(n)=9a(n-1)-15a(n-2)+6a(n-3).$$",
+      "title": "Hardin’s empirical recurrence for the four-row arrays of OEIS A233157"
+    },
+    "zh": {
+      "contribution": "目标以 Lean 表达按行列位置逐个计数的完整递推式，并保留起始宽度和带符号的整数系数。",
+      "credit": "OEIS A233157 的条目署名为 R. H. Hardin，第一条公式标为经验递推式。所引固定版本中的 TrureTuring 声明证明了这条递推式。",
+      "motivation": "该数列枚举每格有三种取值且受局部相邻和限制的四行数组。从宽度八起，递推式用前三个宽度的计数确定当前计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $4\\times n$ 数组的个数：元素取自 $\\{0,1,2\\}$，水平相邻或反对角线方向相邻的两个元素之和均不等于 $2$。采用从零开始的下标，即在相应下标均属于数组时，要求 $x_{i,j}+x_{i,j+1}\\ne 2$ 及 $x_{i,j+1}+x_{i+1,j}\\ne 2$。证明 OEIS A233157 中的经验递推式对每个整数 $n>7$ 都成立：\n$$a(n)=9a(n-1)-15a(n-2)+6a(n-3).$$",
+      "title": "Hardin 的 OEIS A233157 四行数组计数经验递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124639-43AF-hardin-a233157-four-row-array-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first claimed width is eight, with input widths seven, six and five. Successor guards enforce the pair bounds.",
+    "correspondence": {
+      "conclusion": "At every integer width greater than seven, the integer count satisfies the recurrence with coefficients 9, −15 and 6 at lags one, two and three.",
+      "correspondence": "The Lean guards select the same two kinds of pairs as the frozen text. The natural shift t plus eight gives precisely the stated range.",
+      "definitions": "A finite function labels the cells with values in Fin 3. The filtered cardinality counts the admissible assignments.",
+      "hypotheses": "The height is four. The two specified types of adjacent pairs must have natural-number sum different from two whenever their indices are in bounds.",
+      "reviewer": "site-review-szgkUi-a6eBPHghZvIMHceWE7ioAPjc97DcKInKPjZE",
+      "scope": "The first FORMULA line is the complete target. Barker’s second FORMULA line asks for a generating function with additional coefficient information.",
+      "source_statement": "The NAME, OFFSET and first FORMULA entry of OEIS A233157 specify the count and its empirical recurrence."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sets and integer arithmetic. The solution cites the fixed upstream theorem for the same literal count.",
+    "domains": "Rows and columns are zero-based finite indices. Cell values are 0, 1 and 2. The recurrence uses integer arithmetic.",
+    "nonvacuity": "The zero-filled array is always admissible. The natural shift ranges over every nonnegative integer.",
+    "preparer": "site-publication-8538d4834fc4915aaecaa8adc2f21704d647a096",
+    "reviewer": "site-review-szgkUi-a6eBPHghZvIMHceWE7ioAPjc97DcKInKPjZE",
+    "source_sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510",
+    "target_digest": "c3244529fc136c5fd1b52aba8257faeae241adc463ed9fe258c630c44e2f184a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "NAME, OFFSET (1,1), and FORMULA, first line: “Empirical: a(n) = 9*a(n-1) - 15*a(n-2) + 6*a(n-3) for n>7.”",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry dated 5 December 2013, which labels the recurrence empirical. The precise date when that formula was added is unverified. At the cited fixed revision, the TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233157Row.result proves the all-width identity for the literal count and the exact stated starting index.",
+    "revision": "8538d4834fc4915aaecaa8adc2f21704d647a096",
+    "sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510"
+  },
+  "source_digest": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510",
+  "sources": {
+    "README.md": {
+      "sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev hardin233157Row (k : ℕ) := Fin k → Fin 3\n\ndef hardin233157RowLegal {k : ℕ} (r : hardin233157Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2\n\ndef hardin233157Compatible {k : ℕ} (r s : hardin233157Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\nprivate instance hardin233157DecidableRowLegal {k : ℕ} (r : hardin233157Row k) :\n    Decidable (hardin233157RowLegal r) := inferInstanceAs (Decidable (∀ _ _, _))\n\nprivate instance hardin233157DecidableCompatible {k : ℕ} (r s : hardin233157Row k) :\n    Decidable (hardin233157Compatible r s) := inferInstanceAs (Decidable (∀ _ _, _))\n\ndef hardin233157Legal {k n : ℕ} (f : Fin n × Fin k → Fin 3) : Prop :=\n  (∀ i, hardin233157RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n),\n    hardin233157Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))\n\nprivate instance hardin233157DecidableLegal {k n : ℕ} (f : Fin n × Fin k → Fin 3) :\n    Decidable (hardin233157Legal f) := inferInstanceAs (Decidable (_ ∧ _))\n\ndef hardin233157Table (k n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun f : Fin n × Fin k → Fin 3 => hardin233157Legal f)).card\n\ndef hardin233157Count (n : ℕ) : ℕ := hardin233157Table n 4\n\n/-- The empirical recurrence for every width `t + 8`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardin233157Count (t + 8) : ℤ) =\n    9 * (hardin233157Count (t + 7) : ℤ) -\n    15 * (hardin233157Count (t + 6) : ℤ) +\n    6 * (hardin233157Count (t + 5) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "c3244529fc136c5fd1b52aba8257faeae241adc463ed9fe258c630c44e2f184a"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该递推式给出固定高度三状态数组问题中连续四个宽度的计数之间精确且统一的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The first claimed width is eight, with input widths seven, six and five. Successor guards enforce the pair bounds.",
+        "correspondence": {
+          "conclusion": "At every integer width greater than seven, the integer count satisfies the recurrence with coefficients 9, −15 and 6 at lags one, two and three.",
+          "correspondence": "The Lean guards select the same two kinds of pairs as the frozen text. The natural shift t plus eight gives precisely the stated range.",
+          "definitions": "A finite function labels the cells with values in Fin 3. The filtered cardinality counts the admissible assignments.",
+          "hypotheses": "The height is four. The two specified types of adjacent pairs must have natural-number sum different from two whenever their indices are in bounds.",
+          "reviewer": "site-review-szgkUi-a6eBPHghZvIMHceWE7ioAPjc97DcKInKPjZE",
+          "scope": "The first FORMULA line is the complete target. Barker’s second FORMULA line asks for a generating function with additional coefficient information.",
+          "source_statement": "The NAME, OFFSET and first FORMULA entry of OEIS A233157 specify the count and its empirical recurrence."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sets and integer arithmetic. The solution cites the fixed upstream theorem for the same literal count.",
+        "domains": "Rows and columns are zero-based finite indices. Cell values are 0, 1 and 2. The recurrence uses integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "78d54725410754ab7423647b794ac482f722476864a5eec6563f649f4a0ada25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9cebb85c54f4e560ebb7330f075d2b5a7f6d554dad056b6066adf96f753466bf"
+        },
+        "nonvacuity": "The zero-filled array is always admissible. The natural shift ranges over every nonnegative integer.",
+        "preparer": "site-publication-8538d4834fc4915aaecaa8adc2f21704d647a096",
+        "reviewer": "site-review-szgkUi-a6eBPHghZvIMHceWE7ioAPjc97DcKInKPjZE",
+        "source_sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510",
+        "target_digest": "c3244529fc136c5fd1b52aba8257faeae241adc463ed9fe258c630c44e2f184a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "8538d4834fc4915aaecaa8adc2f21704d647a096",
         "sha256": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3244529fc136c5fd1b52aba8257faeae241adc463ed9fe258c630c44e2f184a"
     }
   }

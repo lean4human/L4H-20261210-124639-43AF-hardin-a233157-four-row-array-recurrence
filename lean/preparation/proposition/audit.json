@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source offset is one. The Lean function also has a value at width zero, and all recurrence widths used are at least five.",
+      "clause": "array-domain",
+      "conclusion": "The resulting function gives the count of admissible four-row arrays at width n.",
+      "definitions": "The height argument four gives the domain Fin 4 × Fin n, and Fin 3 gives the three values zero, one and two.",
+      "dependencies": "The cell domain and the value alphabet use finite types. The cardinality ranges over the finite type of assignments.",
+      "hypotheses": "Every cell has a value in the three-element alphabet and the array has four rows.",
+      "nonvacuity": "At every positive width there is a constant zero assignment and its pair sums equal zero.",
+      "quantifiers": "The count is defined for every positive integer width. The recurrence quantifies over widths greater than seven.",
+      "scope_and_credit": "The fixed height and alphabet come from the NAME in Hardin’s OEIS A233157 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has no horizontal pairs. At larger widths the last column is the second endpoint of the last horizontal pair.",
+      "clause": "horizontal-pairs",
+      "conclusion": "The natural sum differs from two, which is equivalent to the second entry differing from the complement of the first.",
+      "definitions": "In a fixed row r, the compared entries are at column j and column j plus one.",
+      "dependencies": "RowLegal reads the natural values of Fin 3. The first conjunct of Legal supplies the row function.",
+      "hypotheses": "The bound in the universal binder ensures that the successor column belongs to the row domain.",
+      "nonvacuity": "At width two the first horizontal pair exists. Two ones in the pair violate the exclusion.",
+      "quantifiers": "The first conjunct of Legal checks every row. RowLegal checks each column whose successor is in bounds.",
+      "scope_and_credit": "This is the horizontal complement exclusion specified in the NAME of A233157.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-row array has three possible starting rows. At width one there is no starting column for this pair.",
+      "clause": "antidiagonal-pairs",
+      "conclusion": "The pair from upper right to lower left has a natural sum different from two.",
+      "definitions": "Compatible takes column j plus one of the upper row and column j of the lower row.",
+      "dependencies": "Legal supplies consecutive row functions and Compatible applies the column bound and checks the natural values.",
+      "hypotheses": "Successor bounds in both coordinates require the local two-by-two block to lie inside the array.",
+      "nonvacuity": "The first two rows and columns of any array of width at least two give a tested antidiagonal pair.",
+      "quantifiers": "Legal checks every row with a successor and Compatible checks every column with a successor.",
+      "scope_and_credit": "The antidiagonal direction appears in the OEIS NAME and the fixed archive makes the orientation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the four cells are free, giving 81 assignments as in the first source term.",
+      "clause": "labelled-count",
+      "conclusion": "The filtered cardinality counts each legal function once and retains the row and column labels.",
+      "definitions": "The Legal predicate combines the per-row horizontal exclusions and the antidiagonal exclusions for consecutive rows.",
+      "dependencies": "The finite filter uses the decidability instances for Legal and its two constituent predicates.",
+      "hypotheses": "The finite filter requires the two local conditions specified in the frozen statement.",
+      "nonvacuity": "The constant zero and constant two assignments are distinct and both pass each test.",
+      "quantifiers": "Finset.univ contains every complete assignment to the indexed cells exactly once.",
+      "scope_and_credit": "The literal count is the enumeration in NAME and row four in the A233155 cross-reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the four widths are 8, 7, 6 and 5, all within the positive sequence domain.",
+      "clause": "recurrence-range",
+      "conclusion": "The recurrence obligation includes width eight and every larger integer width.",
+      "definitions": "The parameter t is the nonnegative shift from the first recurrence width eight.",
+      "dependencies": "The range comparison uses the natural-number binder and the explicit source lower bound.",
+      "hypotheses": "The lower bound in the first FORMULA line is enforced by the shift in the target.",
+      "nonvacuity": "The natural shift can take the value zero and any later natural value, so the quantified range is populated.",
+      "quantifiers": "Every integer width greater than seven has exactly one form t plus eight for a natural number t.",
+      "scope_and_credit": "The starting index is the one stated in A233157. The result concerns the recurrence on its stated range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary equation at width eight relates a(8) to a(7), a(6) and a(5) with the displayed coefficients.",
+      "clause": "integer-recurrence",
+      "conclusion": "The current count equals nine times the first lag minus fifteen times the second lag plus six times the third lag.",
+      "definitions": "At width t plus eight the lags one, two and three give widths t plus seven, six and five.",
+      "dependencies": "Integer subtraction preserves the signed operation, and the fixed theorem gives the same lags, coefficients and casts.",
+      "hypotheses": "Each term is the count of admissible four-row arrays coerced to the integers before arithmetic.",
+      "nonvacuity": "The left and right terms are values of a concrete finite cardinality at every used width.",
+      "quantifiers": "The signed equality is asserted for every natural shift and hence throughout the stipulated width range.",
+      "scope_and_credit": "Hardin is the OEIS entry author. TrureTuring proves the first formula, and Barker is credited for the second formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9cebb85c54f4e560ebb7330f075d2b5a7f6d554dad056b6066adf96f753466bf",
+  "repository": "lean4human/L4H-20261210-124639-43AF-hardin-a233157-four-row-array-recurrence",
+  "reviewer_operation": "site-review-szgkUi-a6eBPHghZvIMHceWE7ioAPjc97DcKInKPjZE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first FORMULA entry of OEIS A233157 is read with its NAME and OFFSET. The frozen README and Lean target account for all four rows, the three cell values, both specified pair directions, the labelled cardinality, each integer width greater than seven, and the signed coefficients and lags. Barker’s second FORMULA entry is a separate generating-function claim with additional initial coefficient data.",
+  "source_digest": "ec8198144f42ddfca3acfa94aaff67faf32257fc34423f7b8382d51490bf1510",
+  "target_id": "proposition"
+}
